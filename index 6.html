@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04060b">
+<title>ماما، أول لحظات 2027</title>
+<style>
+:root{--night:#04060b;--gold:#d9bc84;--ivory:#f4ecdc;--amber:#ffab4a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{color:var(--ivory);font:400 1.18rem/1.9 Damascus,"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",serif;overflow-x:hidden}
+section{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txt{position:relative;z-index:2;padding:max(28px,env(safe-area-inset-top)) 28px max(28px,env(safe-area-inset-bottom));max-width:34rem}
+h1,h2{font-weight:400;line-height:1.55;text-wrap:balance}
+h1{font-size:clamp(2.6rem,12vw,4.6rem);color:var(--gold)}
+h2{font-size:clamp(1.9rem,8vw,3rem)}
+p{margin-top:1rem;text-wrap:pretty}
+.quiet{color:var(--gold);font-size:1rem}
+button{font:inherit;color:var(--ivory);background:rgba(4,6,11,.5);border:1px solid var(--gold);border-radius:99px;padding:.7rem 1.6rem;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+#veil{position:fixed;inset:0;background:var(--night);z-index:9;transition:opacity 1.4s;pointer-events:none}
+.ready #veil{opacity:0}
+body:not(.lit) section:not(#open){display:none}
+
+#open .txt{margin-top:42vh}
+#hold{margin-top:1.6rem;position:relative;overflow:hidden}
+#hold i{position:absolute;right:0;bottom:0;height:3px;width:0;background:var(--amber)}
+#more{visibility:hidden;margin-top:1.4rem}
+.lit #more{visibility:visible}
+.lit #hold{display:none}
+
+#year{justify-content:flex-end}
+#year .txt{margin-bottom:8vh}
+
+#glass .under{position:relative;z-index:1}
+#fog{z-index:3;touch-action:pan-y;cursor:grab}
+#clear{position:absolute;z-index:4;bottom:max(24px,env(safe-area-inset-bottom));transition:opacity .6s}
+#glass.done #fog,#glass.done #clear{opacity:0;pointer-events:none;transition:opacity 1.6s}
+#glass .hint{position:absolute;z-index:4;top:9vh;left:20px;right:20px;pointer-events:none}
+#glass.done .hint{display:none}
+
+#dawn{height:340vh;min-height:0;display:block;overflow:visible}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.line{position:absolute;left:28px;right:28px;top:18%;z-index:2;opacity:0;text-shadow:0 2px 18px #000}
+
+#letter{padding:12vh 16px;background:radial-gradient(120% 60% at 50% 0,#4a2c17,#130d0b 60%,var(--night))}
+.paper{background:linear-gradient(165deg,#f8f1e2,#ecdfc4);color:#2b2118;max-width:36rem;padding:3rem 1.7rem;text-align:right;border-radius:3px;box-shadow:0 30px 70px #000a,0 0 90px #ffab4a26}
+.paper h2{color:#5a4120}
+.paper p{opacity:0;transition:opacity 1.6s}
+.paper p.on{opacity:1}
+.sign{text-align:left;margin-top:2rem}
+
+#water{justify-content:space-between}
+#water .txt{min-height:8rem}
+#lead{margin:0 0 .4rem}
+#water.home h2{color:var(--gold);font-size:min(8vw,4.3vh,2.7rem);line-height:1.65;text-shadow:0 0 34px #ffab4a80;animation:arrive 2.4s both}
+#water.home p{animation:arrive 2.4s 1.4s both;font-size:1.05rem}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+#acts{margin-bottom:max(30px,env(safe-area-inset-bottom));z-index:2;position:relative}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#dawn{height:240vh}}
+</style>
+</head>
+<body>
+<div id="veil"></div>
+<main>
+<section id="open">
+  <canvas aria-hidden="true"></canvas>
+  <div class="txt">
+    <h1>ماما</h1>
+    <p>قبل ما السنة الجديدة تبدأ، في نور صغير عايزه يبقى معاكي.</p>
+    <button id="hold">دوسي مطوّل عشان ينوّر<i></i></button>
+    <p id="more" class="quiet">ده بتاعك. انزلي لتحت، وهو هيوصّلك لـ 2027.</p>
+  </div>
+</section>
+
+<section id="year">
+  <canvas aria-label="رقم 2027 متكوّن من نقط نور دهبي" role="img"></canvas>
+  <div class="txt">
+    <h2>سنة جديدة كاملة، وحبيت أبدأها بيكي.</h2>
+    <p class="quiet">المسي النور، هيتفرّق ويرجع تاني.</p>
+  </div>
+</section>
+
+<section id="glass">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="txt under">
+    <h2>السنة اللي ماشية</h2>
+    <p>اديتيها كتير أوي. في حاجات شفتها، وحاجات شيلتيها في هدوء ويمكن عمري ما أعرفها.</p>
+    <p>شكرًا على الاتنين.</p>
+  </div>
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <p class="hint quiet">امسحي الإزاز يمين وشمال.</p>
+  <button id="clear">وضّحلي الإزاز</button>
+</section>
+
+<section id="dawn">
+  <div class="stick">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="line">سيبي كل التقيل مع الليل.</h2>
+    <h2 class="line">وخدي معاكي بس اللي كان حنيّن عليكي.</h2>
+    <h2 class="line">صباح الخير يا ماما… دي 2027.</h2>
+  </div>
+</section>
+
+<section id="letter">
+  <article class="paper">
+    <h2>ماما ❤️</h2>
+    <p>عارفة، ساعات بفكر إن البيت مش مجرد مكان بنرجعله، ولا أربع حيطان بنعيش جواهم.</p>
+    <p>البيت بالنسبالي هو إحساس الأمان اللي بحسه وإنتِ موجودة. هو حضنك اللي مهما كبرت هيفضل أدفى مكان ليا، وإحساس إن مهما حصل في الدنيا، لسه في مكان أقدر أرجعله وأكون فيه على طبيعتي، من غير ما أشرح أو أبرر أي حاجة.</p>
+    <p>إنتِ بالنسبالي الملجأ اللي برجعله، والراحة اللي بلاقيها من غير ما أدوّر عليها.</p>
+    <p>وبحب فيكي خفة روحك، وبساطتك، وتفاصيلك الصغيرة اللي يمكن إنتِ متاخديش بالك منها، بس هي اللي بتخلي لكل حاجة حواليكي طعم مختلف.</p>
+    <p>نفسي السنة الجديدة تكون خفيفة عليكي، تضحكي فيها أكتر، وتقلقي أقل، وتعيشي أيام حلوة على قد كل الحب والحنية اللي بتديهم للي حواليكي.</p>
+    <p>ونفسي تفضلي دايمًا مبسوطة، مرتاحة، ومطمنة.</p>
+    <p>ولو في حاجة واحدة عايزك تعرفيها، فأنا مستنيكي أقولهالك عند البيت.</p>
+  </article>
+</section>
+
+<section id="water">
+  <canvas aria-hidden="true"></canvas>
+  <div class="txt" aria-live="polite">
+    <p id="lead" hidden>إنك مش بس الشخص اللي بعتبره بيتي…</p>
+    <h2 id="wt">أربع أمنيات لسنتك</h2>
+    <p id="wp">حطّيهم على المية واحدة واحدة، ومع كل أمنية هنقرّب من البيت.</p>
+  </div>
+  <div id="acts"><button id="wish">ابعتي أمنية</button></div>
+</section>
+</main>
+<noscript><style>#veil{display:none}body:not(.lit) section:not(#open){display:flex}.paper p{opacity:1}</style></noscript>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=Math.random,TAU=Math.PI*2,scenes=[];
+function glow(c,x,y,r,col,a=1){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function scene(cv,draw,init){const s={cv,c:cv.getContext('2d'),draw,init,w:0,h:0,vis:false};scenes.push(s);return s}
+function size(s){const w=s.cv.clientWidth,h=s.cv.clientHeight;if(!w||!h||(w===s.w&&Math.abs(h-s.h)<90))return;const d=Math.min(devicePixelRatio||1,2);s.w=w;s.h=h;s.cv.width=w*d;s.cv.height=h*d;s.c.setTransform(d,0,0,d,0,0);s.init&&s.init(s)}
+const local=(e,el)=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+
+/* 1: one flame in the dark */
+let held=false,charge=0,lit=false;
+function flame(c,x,y,k,t){
+  const f=calm?0:Math.sin(t*7)*.04+Math.sin(t*13)*.03;
+  glow(c,x,y-20*k,240*k,'255,150,55',.28+f);glow(c,x,y-18*k,70*k,'255,190,100',.45);
+  const h=(58+f*90)*k,w=13*k,g=c.createLinearGradient(0,y,0,y-h);
+  g.addColorStop(0,'rgba(80,120,255,.6)');g.addColorStop(.25,'#ffb347');g.addColorStop(.6,'#fff0c4');g.addColorStop(1,'rgba(255,170,70,0)');
+  c.fillStyle=g;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+w*1.6,y-h*.15,x+w*.5,y-h*.6,x+f*30,y-h);c.bezierCurveTo(x-w*.5,y-h*.6,x-w*1.6,y-h*.15,x,y);c.fill();
+}
+scene($('#open canvas'),(s,t)=>{
+  const{c,w,h}=s,x=w/2,y=h*.36;c.clearRect(0,0,w,h);
+  if(held&&!lit){charge=Math.min(1,charge+.014);if(charge===1)light()}else if(!lit)charge=Math.max(0,charge-.03);
+  $('#hold i').style.width=charge*100+'%';
+  const wg=c.createLinearGradient(x-9,0,x+9,0);wg.addColorStop(0,'#4a3b29');wg.addColorStop(.45,'#e8d6b0');wg.addColorStop(1,'#33281c');
+  c.fillStyle=wg;c.fillRect(x-9,y+7,18,h*.1);
+  c.strokeStyle='#17100a';c.lineWidth=2;c.beginPath();c.moveTo(x,y+7);c.lineTo(x,y-2);c.stroke();
+  flame(c,x,y,lit?1.25:.22+charge*.8,t);
+});
+function light(){if(lit)return;lit=true;charge=1;document.body.classList.add('lit');requestAnimationFrame(resize)}
+const hb=$('#hold');
+hb.addEventListener('pointerdown',e=>{held=true;hb.setPointerCapture(e.pointerId)});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>hb.addEventListener(n,()=>held=false));
+hb.addEventListener('contextmenu',e=>e.preventDefault());
+hb.addEventListener('click',e=>{if(e.detail===0)light()});
+
+/* 2: 2027 gathered from sparks */
+let pts=[],px=-999,py=-999;
+const ys=scene($('#year canvas'),(s)=>{
+  const{c,w,h}=s;c.clearRect(0,0,w,h);glow(c,w/2,h*.36,w*.7,'190,120,50',.2);
+  for(const p of pts){
+    const dx=p.x-px,dy=p.y-py,d=dx*dx+dy*dy;
+    if(d<4900){const m=Math.sqrt(d)||1;p.vx+=dx/m*2.2;p.vy+=dy/m*2.2}
+    p.vx=(p.vx+(p.tx-p.x)*.012)*.88;p.vy=(p.vy+(p.ty-p.y)*.012)*.88;p.x+=p.vx;p.y+=p.vy;
+    c.fillStyle=p.col;c.fillRect(p.x,p.y,p.r,p.r);
+  }
+},s=>{
+  const{w,h}=s,o=document.createElement('canvas');o.width=w;o.height=h;
+  const c=o.getContext('2d'),fs=Math.min(w*.38,h*.32,250);
+  c.font=`${fs}px Georgia,serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('2027',w/2,h*.36);
+  const d=c.getImageData(0,0,w,h).data,step=Math.max(3,Math.round(fs/48));pts=[];
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step)if(d[(y*w+x)*4+3]>128)
+    pts.push({tx:x,ty:y,x:calm?x:w/2+(R()-.5)*30,y:calm?y:h+R()*h*.5,vx:0,vy:0,r:1+R()*1.6,col:['#f7e6bd','#d9bc84','#ffbd66'][R()*3|0]});
+});
+ys.cv.addEventListener('pointermove',e=>{if(!calm)[px,py]=local(e,ys.cv)});
+ys.cv.addEventListener('pointerdown',e=>{if(!calm)[px,py]=local(e,ys.cv)});
+['pointerup','pointerleave','pointercancel'].forEach(n=>ys.cv.addEventListener(n,()=>px=py=-999));
+
+/* 3: a rainy window over the city */
+let orbs=[],drops=[];
+scene($('#city'),(s,t)=>{
+  const{c,w,h}=s;c.fillStyle='#060910';c.fillRect(0,0,w,h);
+  for(const o of orbs){c.fillStyle=`rgba(${o.c},${o.a*(calm?1:.8+.2*Math.sin(t+o.p))})`;c.beginPath();c.arc(o.x,o.y,o.r,0,TAU);c.fill()}
+  c.fillStyle='rgba(4,6,11,.45)';c.fillRect(0,0,w,h);
+  for(const d of drops){
+    if(!calm&&(d.y+=d.v)>h)d.y=-10;
+    c.fillStyle='rgba(190,205,225,.22)';c.beginPath();c.ellipse(d.x,d.y,d.r,d.r*1.4,0,0,TAU);c.fill();
+    c.fillStyle='rgba(255,240,210,.75)';c.fillRect(d.x-.5,d.y+d.r*.5,1.2,1.2);
+  }
+},s=>{
+  const{w,h}=s,cols=['255,171,74','244,215,160','255,130,60','150,175,210'];
+  orbs=Array.from({length:70},()=>({x:R()*w,y:h*(.45+(R()+R()-1)*.5),r:4+R()*R()*34,a:.08+R()*.35,p:R()*6,c:cols[R()*4|0]}));
+  drops=Array.from({length:110},()=>({x:R()*w,y:R()*h,r:.6+R()*R()*3,v:R()<.08?.4+R():0}));
+});
+const fog=$('#fog'),fc=fog.getContext('2d'),glass=$('#glass');
+let last=null,wiped=0;
+scene(fog,()=>{},s=>{
+  const{w,h}=s;fc.globalCompositeOperation='source-over';fc.fillStyle='rgba(120,128,140,.95)';fc.fillRect(0,0,w,h);
+  for(let i=0;i<90;i++)glow(fc,R()*w,R()*h,30+R()*80,R()<.5?'190,170,145':'80,92,112',.2);
+  wiped=0;
+});
+fog.addEventListener('pointermove',e=>{
+  const p=local(e,fog);
+  if(last){fc.globalCompositeOperation='destination-out';fc.lineCap='round';fc.lineWidth=85;fc.strokeStyle='#000';fc.beginPath();fc.moveTo(...last);fc.lineTo(...p);fc.stroke();
+    wiped+=Math.hypot(p[0]-last[0],p[1]-last[1]);if(wiped>fog.clientWidth*5)glass.classList.add('done')}
+  last=p;
+});
+['pointerup','pointerleave','pointercancel'].forEach(n=>fog.addEventListener(n,()=>last=null));
+$('#clear').onclick=()=>glass.classList.add('done');
+
+/* 4: night turns into the first morning */
+const lines=document.querySelectorAll('.line'),dawn=$('#dawn');
+let stars=[];
+const mix=(a,b,p)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*p|0)})`;
+scene($('#dawn canvas'),(s,t)=>{
+  const{c,w,h}=s,r=dawn.getBoundingClientRect(),p=Math.max(0,Math.min(1,-r.top/(r.height-h))),hz=h*.62;
+  let g=c.createLinearGradient(0,0,0,hz);
+  g.addColorStop(0,mix([3,5,12],[46,66,102],p));g.addColorStop(.65,mix([8,12,26],[170,126,112],p));g.addColorStop(1,mix([16,22,40],[255,190,110],p));
+  c.fillStyle=g;c.fillRect(0,0,w,hz);
+  c.fillStyle='#f4ecdc';for(const o of stars){c.globalAlpha=Math.max(0,1-p*1.6)*o[2];c.fillRect(o[0]*w,o[1]*hz,1.4,1.4)}c.globalAlpha=1;
+  const sy=hz+60-p*130;
+  c.save();c.beginPath();c.rect(0,0,w,hz);c.clip();glow(c,w/2,sy,h*.4,'255,170,80',p*.8);
+  c.fillStyle=`rgba(255,236,190,${p})`;c.beginPath();c.arc(w/2,sy,34,0,TAU);c.fill();c.restore();
+  [[34,.35],[18,.7]].forEach(([amp,d],k)=>{
+    c.fillStyle=mix(k?[5,7,13]:[9,12,23],k?[32,27,36]:[88,66,76],p);c.beginPath();c.moveTo(0,hz);
+    for(let x=0;x<=w+8;x+=8)c.lineTo(x,hz-amp*(1+Math.sin(x*.011*(k+1)+d*9))-Math.sin(x*.047+k)*3-Math.abs(x-w/2)/w*40);
+    c.lineTo(w,hz);c.fill();
+  });
+  house(c,w*.77,hz-24,.8,.55+.45*p,mix([8,10,18],[46,30,32],p));
+  g=c.createLinearGradient(0,hz,0,h);g.addColorStop(0,mix([10,14,28],[150,104,86],p));g.addColorStop(1,'#05070d');c.fillStyle=g;c.fillRect(0,hz,w,h-hz);
+  for(let i=0;i<34;i++){const y=hz+4+i*i*.3,wd=(14+i*3)*(.6+.4*Math.sin(i*2.7+(calm?0:t*1.5)));c.fillStyle=`rgba(255,200,125,${p*(1-i/36)*.7})`;c.fillRect(w/2-wd/2+(calm?0:Math.sin(t+i)*5),y,wd,1.6)}
+  lines.forEach((l,i)=>l.style.opacity=Math.max(0,Math.min(1,(.2-Math.abs(p-[.14,.5,.9][i]))*9)));
+},()=>stars=Array.from({length:130},()=>[R(),R()*.9,.2+R()*.8]));
+
+/* 5: the letter arrives a paragraph at a time */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.35});
+document.querySelectorAll('.paper p').forEach(p=>io.observe(p));
+
+/* 6: wishes on the water */
+const wishes=[['خِفّة','تبقى السنة خفيفة عليكي.'],['ضحكة','تضحكي فيها أكتر، من قلبك.'],['راحة بال','تقلقي أقل، وترتاحي أكتر.'],['أيام حلوة','على قد كل الحب والحنية اللي بتديهم.']];
+/* a lit house: a small one at dawn, then the one we walk home to */
+function house(c,x,y,k,a,wall){
+  glow(c,x,y-14*k,62*k,'255,165,70',.4*a);
+  c.fillStyle=wall;c.fillRect(x-20*k,y-24*k,40*k,24*k);c.fillRect(x+9*k,y-40*k,6*k,14*k);
+  c.beginPath();c.moveTo(x-25*k,y-23*k);c.lineTo(x,y-42*k);c.lineTo(x+25*k,y-23*k);c.fill();
+  c.fillStyle=`rgba(255,200,120,${a})`;c.fillRect(x-14*k,y-18*k,7*k,8*k);c.fillRect(x+7*k,y-18*k,7*k,8*k);c.fillRect(x-4*k,y-15*k,8*k,15*k);
+}
+let near=1;
+let boats=[],n=0;
+const wc=scene($('#water canvas'),(s,t)=>{
+  const{c,w,h}=s,home=n===5,hz=Math.max(h*.52,home?$('#water .txt').offsetHeight-18+42*near:0);
+  near+=((home?Math.min(2.3,h/380):1+n*.18)-near)*(calm?1:.025);let g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#04060b');g.addColorStop(.52,'#2a1d2a');g.addColorStop(.53,'#0c1020');g.addColorStop(1,'#030408');c.fillStyle=g;c.fillRect(0,0,w,h);
+  glow(c,w/2,hz,w*.8,'200,120,60',.16+n*.06);
+  house(c,w/2,hz,near,home?1:.6+n*.08,'#0b0910');
+  for(let i=0;i<16;i++){const wd=(10+i*3)*near;c.fillStyle=`rgba(255,180,90,${(home?.3:.14)*(1-i/16)})`;c.fillRect(w/2-wd/2+(calm?0:Math.sin(t+i)*3),hz+4+i*8,wd,1.5)}
+  for(const b of boats){
+    b.a=Math.min(1,b.a+(calm?1:.012));
+    const bob=calm?0:Math.sin(t*1.4+b.p)*3,x=b.x*w,y=b.y*h+(1-b.a)*h*.15+bob,k=.5+(b.y-.55)*1.6;
+    for(let i=1;i<11;i++){const wd=30*k*(1-i/14);c.fillStyle=`rgba(255,170,75,${.35*(1-i/11)*b.a})`;c.fillRect(x-wd/2+(calm?0:Math.sin(t*2+i)*3),y+10*k+i*7*k,wd,2)}
+    glow(c,x,y-8*k,70*k,'255,160,60',.45*b.a);
+    c.fillStyle=`rgba(255,205,135,${.9*b.a})`;c.beginPath();c.moveTo(x-17*k,y-20*k);c.lineTo(x+17*k,y-20*k);c.lineTo(x+13*k,y+8*k);c.lineTo(x-13*k,y+8*k);c.fill();
+    c.fillStyle=`rgba(255,250,225,${b.a})`;c.beginPath();c.ellipse(x,y-3*k,4*k,8*k,0,0,TAU);c.fill();
+  }
+});
+const spots=[[.2,.63],[.8,.61],[.3,.75],[.72,.73]];
+function say(a,b){$('#wt').textContent=a;$('#wp').textContent=b}
+$('#wish').onclick=e=>{
+  if(n<4){const[x,y]=spots[n];boats.push({x,y,a:0,p:n*2});say(...wishes[n]);n++;
+    e.target.textContent=n<4?'ابعتي أمنية كمان':'ادخلي البيت'}
+  else if(n===4){n=5;for(let i=0;i<22;i++)boats.push({x:.04+R()*.92,y:.57+R()*.25,a:-R()*1.2*!calm,p:R()*6});
+    boats.sort((a,b)=>a.y-b.y);say('إنتِ الإحساس اللي بيخليني أحس إني في بيتي، مهما كنت فين.','كل سنة وإنتِ طيبة يا ماما، وكل سنة وإنتِ أماني ودفا الدنيا بالنسبالي. ❤️');$('#water').classList.add('home');$('#lead').hidden=false;e.target.textContent='من الأول'}
+  else{n=0;near=1;boats=[];$('#water').classList.remove('home');$('#lead').hidden=true;lit=false;held=false;charge=0;document.body.classList.remove('lit');scrollTo(0,0);
+    say('أربع أمنيات لسنتك','حطّيهم على المية واحدة واحدة، ومع كل أمنية هنقرّب من البيت.');e.target.textContent='ابعتي أمنية';
+    glass.classList.remove('done');wiped=0;scenes.forEach(s=>s.w=0);document.querySelectorAll('.paper p').forEach(p=>{p.classList.remove('on');io.unobserve(p);io.observe(p)});resize()}
+};
+
+function resize(){scenes.forEach(size)}
+const see=new IntersectionObserver(es=>es.forEach(e=>scenes.forEach(s=>{if(s.cv===e.target){s.vis=e.isIntersecting;if(s.vis)size(s)}})));
+scenes.forEach(s=>see.observe(s.cv));
+addEventListener('resize',resize);
+function loop(ms){for(const s of scenes)if(s.vis&&s.w&&!document.hidden)s.draw(s,ms/1000);requestAnimationFrame(loop)}
+resize();requestAnimationFrame(loop);
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+})();
+</script>
+</body>
+</html>
